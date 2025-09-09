@@ -6,7 +6,9 @@ export default function Users() {
 
   const fetchUsers = async () => {
     try {
-      const res = await fetch("https://marmina-server.vercel.app/api/admin/users");
+      const res = await fetch(
+        "https://marmina-server.vercel.app/api/admin/users"
+      );
       const data = await res.json();
       if (res.ok) setUsers(data);
     } catch (err) {
@@ -21,9 +23,12 @@ export default function Users() {
   const deleteUser = async (id) => {
     if (!window.confirm("هل تريد حذف هذا المستخدم؟")) return;
     try {
-      const res = await fetch(`https://marmina-server.vercel.app/api/admin/users/${id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `https://marmina-server.vercel.app/api/admin/users/${id}`,
+        {
+          method: "DELETE",
+        }
+      );
       if (res.ok) {
         setUsers(users.filter((u) => u._id !== id));
         alert("تم حذف المستخدم ✅");
@@ -34,7 +39,6 @@ export default function Users() {
       console.error("Error deleting user:", err);
     }
   };
-
   const exportToExcel = () => {
     if (users.length === 0) {
       alert("لا يوجد بيانات للتصدير");
@@ -42,8 +46,11 @@ export default function Users() {
     }
 
     const headers = Object.keys(users[0]);
-    const rows = users.map((user) => headers.map((h) => user[h] || "").join(","));
-    const csv = [headers.join(","), ...rows].join("\n");
+    const rows = users.map((user) =>
+      headers.map((h) => `"${user[h] || ""}"`).join(",")
+    );
+
+    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
 
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);

@@ -6,6 +6,7 @@ export default function PrizeForm() {
   const [quantity, setQuantity] = useState("");
   const [pic, setPic] = useState("");
 
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
@@ -27,6 +28,7 @@ export default function PrizeForm() {
     }
 
     try {
+      setIsLoading(true);
       const res = await fetch("https://marmina-server.vercel.app/api/admin/prize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -34,6 +36,7 @@ export default function PrizeForm() {
       });
 
       const data = await res.json();
+      setIsLoading(false);
       if (res.ok) {
         alert("تمت إضافة الجائزة بنجاح ✅");
         setTitle("");
@@ -73,8 +76,8 @@ export default function PrizeForm() {
         </div>
       )}
 
-      <button type="submit">
-        إضافة
+      <button type="submit" disabled={isLoading}>
+        {isLoading ? "تحميل..." : "إضافة"}
       </button>
     </form>
   );

@@ -200,7 +200,7 @@ export default function UserForm() {
         )}
 
         {/* ملاحظات */}
-        <textarea placeholder="ملاحظات" rows="3" {...register("notes")} />
+        <textarea placeholder=" ملاحظات, إقتراحات (اختياري)"  rows="3" {...register("notes")} />
 
         {/* زر الإرسال */}
         <button type="submit" disabled={!isValid || loading}>
