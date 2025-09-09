@@ -1,0 +1,35 @@
+:root {
+  --header-bg: #0f172a;
+  --container-max: 100%;
+  color: aliceblue;
+}
+
+.site-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  padding: 15px 25px;
+  font-family: Cairo, system-ui, sans-serif;
+}
+
+.header-container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+}
+
+.greeting {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.sub {
+  font-size: 15px;
+  opacity: 70%;
+}

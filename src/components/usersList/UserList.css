@@ -1,0 +1,52 @@
+.user-list {
+  padding: 16px;
+}
+
+.user-list h2 {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.export-btn {
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.export-btn:hover {
+  background: #218838;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table th,
+table td {
+  border: 1px solid #818080;
+  padding: 6px;
+  text-align: center;
+}
+
+table th {
+  background: #082746;
+}
+
+.delete-btn {
+  padding: 4px 8px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #b02a37;
+}

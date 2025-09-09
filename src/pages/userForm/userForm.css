@@ -1,0 +1,84 @@
+body {
+  background-color: #1a202f;
+  font-family: "Cairo", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.form-wrapper {
+  max-width: 600px;
+  margin: 10px auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.form-title {
+  font-size: 1.8rem;
+  margin-bottom: 0px;
+  color: #ffffff;
+}
+
+.form-subtitle {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.user-form input,
+.user-form select,
+.user-form textarea {
+  direction: rtl;
+  background-color: #2a3246;
+  padding: 12px;
+  border: none;
+  min-height: 30px;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s ease-in-out;
+}
+
+.user-form select {
+  min-height: 55px;
+}
+
+.user-form input:focus,
+.user-form select:focus,
+.user-form textarea:focus {
+  border-color: #3182ce;
+}
+
+.error-text {
+  color: #e53e3e;
+  font-size: 0.85rem;
+  margin: -6px 0 8px;
+  text-align: right;
+}
+
+.user-form button {
+  height: 60px;
+  background: #3a5089;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.user-form button:disabled {
+  background: #4a5568;
+  cursor: not-allowed;
+}
+
+.user-form button:hover:not(:disabled) {
+  background: #2d3748;
+}

@@ -1,0 +1,58 @@
+.prize-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  max-width: 320px;
+  width: 90%;
+  background: #0f172a;
+  margin: auto;
+}
+
+.prize-form h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  text-align: center;
+  
+}
+
+.prize-form input[type="text"],
+.prize-form input[type="number"],
+.prize-form input[type="file"] {
+  padding: 8px;
+  min-height: 35px;
+  border: none;
+  direction: rtl;
+  border-radius: 15px;
+   width: 90%;
+}
+
+.prize-form button {
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 90%;
+  border-radius: 15px;
+}
+
+.prize-form button:hover {
+  background: #0056b3;
+}
+
+.preview {
+  text-align: center;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 120px;
+  margin-top: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
