@@ -12,10 +12,11 @@ export default function UserForm() {
   } = useForm({ mode: "onChange" });
 
   const nav = useNavigate();
-  const selectedLocation = watch("location"); 
+  const selectedLocation = watch("location");
 
   const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const [savedUserName, setSavedUserName] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const userId = localStorage.getItem("userId");
@@ -35,13 +36,18 @@ export default function UserForm() {
 
       console.log("Form Data:", data);
 
-      const res = await fetch("https://marmina-server.vercel.app/api/user/form", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      setLoading(true);
+      const res = await fetch(
+        "https://marmina-server.vercel.app/api/user/form",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        }
+      );
 
       const result = await res.json();
+      setLoading(false);
       console.log(result);
       if (res.ok) {
         localStorage.setItem("userId", result.user._id);
@@ -59,9 +65,7 @@ export default function UserForm() {
     return (
       <div className="form-wrapper">
         <h1 className="form-title">مرحباً يا {savedUserName} 👋</h1>
-        <p className="form-subtitle">
-          لقد قمت بتسجيل بياناتك مسبقاً
-        </p>
+        <p className="form-subtitle">لقد قمت بتسجيل بياناتك مسبقاً</p>
         <button onClick={() => nav("/spiningWheel")}>
           اذهب إلى عجلة الجوائز 🎁
         </button>
@@ -199,8 +203,8 @@ export default function UserForm() {
         <textarea placeholder="ملاحظات" rows="3" {...register("notes")} />
 
         {/* زر الإرسال */}
-        <button type="submit" disabled={!isValid}>
-          إرسال
+        <button type="submit" disabled={!isValid || loading}>
+          {loading ? "تحميل" : "إرسال"} 
         </button>
       </form>
     </div>
