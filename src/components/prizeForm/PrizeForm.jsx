@@ -4,20 +4,8 @@ import "./PrizeForm.css";
 export default function PrizeForm() {
   const [title, setTitle] = useState("");
   const [quantity, setQuantity] = useState("");
-  const [pic, setPic] = useState("");
-
+  const [pic, setPic] = useState(""); // هيبقى رابط بدل Base64
   const [isLoading, setIsLoading] = useState(false);
-
-  const handleImageUpload = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setPic(reader.result); 
-    };
-    reader.readAsDataURL(file);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,11 +17,14 @@ export default function PrizeForm() {
 
     try {
       setIsLoading(true);
-      const res = await fetch("https://marmina-server.vercel.app/api/admin/prize", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, quantity, pic }),
-      });
+      const res = await fetch(
+        "https://marmina-server.vercel.app/api/admin/prize",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, quantity, pic }), // هيبعت الرابط
+        }
+      );
 
       const data = await res.json();
       setIsLoading(false);
@@ -46,6 +37,7 @@ export default function PrizeForm() {
         alert(data.message || "حدث خطأ");
       }
     } catch (err) {
+      setIsLoading(false);
       console.error("Error adding prize:", err);
     }
   };
@@ -68,7 +60,12 @@ export default function PrizeForm() {
         onChange={(e) => setQuantity(e.target.value)}
       />
 
-      <input type="file" accept="image/*" onChange={handleImageUpload} />
+      <input
+        type="text"
+        placeholder="رابط صورة الجائزة"
+        value={pic}
+        onChange={(e) => setPic(e.target.value)}
+      />
 
       {pic && (
         <div className="preview">
@@ -76,7 +73,11 @@ export default function PrizeForm() {
         </div>
       )}
 
-      <button type="submit" disabled={isLoading}>
+      <button
+        type="submit"
+        disabled={isLoading}
+        style={{ opacity: isLoading ? 0.6 : 1 }}
+      >
         {isLoading ? "تحميل..." : "إضافة"}
       </button>
     </form>
